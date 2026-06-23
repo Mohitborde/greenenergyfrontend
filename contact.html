@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Green Energy Solutions</title>
+    <meta name="description" content="Get in touch with Green Energy Satara. Schedule site visits, ask queries, or contact our support team.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        brand: { DEFAULT: '#16a34a', dark: '#15803d', light: '#ecfdf5' }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- Announcement strip -->
+    <div class="announcement-bar">
+        <div class="announcement-text">
+            <span>India's Largest Solar Manufacturer</span>
+            <span class="separator">||</span>
+            <span>25-Year Performance Warranty*</span>
+            <span class="separator">||</span>
+            <span>GST Invoice</span>
+            <span class="separator">||</span>
+            <span>Helpline 1800-2121-321</span>
+        </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="site-header">
+        <header class="navbar">
+            <div class="logo">
+                <h2><a href="index.html" style="text-decoration:none; color:inherit;">Green<span>Energy</span></a></h2>
+            </div>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" data-i18n="nav_about_page">About Us</a></li>
+                    <li><a href="solutions.html" data-i18n="nav_solutions">Solutions</a></li>
+                    <li><a href="calculator.html" data-i18n="nav_calc">Calculator</a></li>
+                    <li><a href="projects.html" data-i18n="nav_projects">Projects</a></li>
+                    <li><a href="services.html" data-i18n="nav_services">Services</a></li>
+                    <li><a href="shop.html" data-i18n="nav_shop">Shop</a></li>
+                    <li><a href="blog.html" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="faq.html" data-i18n="nav_faq">FAQ</a></li>
+                    <li><a href="portal.html" data-i18n="nav_portal">Portal</a></li>
+                    <li><a href="contact.html" class="active" data-i18n="nav_contact_page">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button type="button" class="btn btn-outline" onclick="toggleDarkMode()" aria-label="Toggle Theme" style="padding: 6px 12px; font-size: 1rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; height: 38px; width: 38px; border-color: #cbd5e1; cursor: pointer;">🌓</button>
+                <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cartBadge" class="cart-badge">0</span>
+                </a>
+                <button id="loginBtn" class="btn btn-outline" onclick="openLoginModal()" data-i18n="btn_login">Login</button>
+                <a href="quote.html" class="btn btn-primary" style="text-decoration:none; display:inline-block; text-align:center;">Get Quote</a>
+            </div>
+        </header>
+
+        <div class="top-strip secondary-nav" role="navigation" aria-label="Secondary">
+            <div class="top-strip-inner">
+                <nav class="top-strip-nav">
+                    <a href="index.html" data-i18n="top_home">HOME</a>
+                    <a href="about.html" data-i18n="nav_about_page">WHO WE ARE</a>
+                    <a href="solutions.html" data-i18n="nav_solutions">SOLUTIONS</a>
+                    <a href="calculator.html" data-i18n="nav_calc">CALCULATOR</a>
+                    <a href="projects.html" data-i18n="nav_projects">PROJECTS</a>
+                    <a href="services.html" data-i18n="nav_services">SERVICES</a>
+                    <a href="shop.html" data-i18n="nav_shop">SHOP</a>
+                </nav>
+                <div class="lang-switch" aria-label="Language">
+                    <button id="langEnBtn" type="button" class="lang-btn active" onclick="setLang('en')">EN</button>
+                    <button id="langMrBtn" type="button" class="lang-btn" onclick="setLang('mr')">मराठी</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Content -->
+    <section class="py-16 bg-slate-50/50 font-sans">
+        <div class="max-w-6xl mx-auto px-4">
+            
+            <div class="text-center mb-16 animate-fade-in">
+                <h1 class="text-4xl font-extrabold text-gray-900" data-i18n="nav_contact_page">Contact Us</h1>
+                <p class="text-slate-500 mt-3">We are here to help you size, approve, and install your solar panels successfully.</p>
+            </div>
+
+            <!-- Contact cards info row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 animate-fade-in">
+                <div class="card p-6 flex items-start gap-4">
+                    <span class="text-3xl">📞</span>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-lg">Call Support</h4>
+                        <p class="text-xs text-slate-500 mt-1">Helpline support desk lines</p>
+                        <a href="tel:+912164000000" class="text-emerald-600 text-sm font-semibold mt-2 block hover:underline">+91 2164-000000</a>
+                    </div>
+                </div>
+                <div class="card p-6 flex items-start gap-4">
+                    <span class="text-3xl">📧</span>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-lg">Email Enquiries</h4>
+                        <p class="text-xs text-slate-500 mt-1">Direct inquiries email desk</p>
+                        <a href="mailto:mohitborde2005@gmail.com" class="text-emerald-600 text-sm font-semibold mt-2 block hover:underline">mohitborde2005@gmail.com</a>
+                    </div>
+                </div>
+                <div class="card p-6 flex items-start gap-4">
+                    <span class="text-3xl">📍</span>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-lg">Office Address</h4>
+                        <p class="text-xs text-slate-500 mt-1">Visit our local setup in Satara</p>
+                        <p class="text-xs text-gray-700 font-semibold mt-2">GreenEnergy Solutions, Satara, Maharashtra 415001</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form and Maps layout -->
+            <div class="grid md:grid-cols-2 gap-12 items-start mb-16">
+                
+                <!-- Form -->
+                <div class="card p-8 animate-fade-in">
+                    <h3 class="text-xl font-bold mb-6 text-gray-900 border-b pb-2">Send Message</h3>
+                    <form id="enquiryForm" onsubmit="handleEnquiry(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_name">Full Name</label>
+                            <input type="text" id="enquiryName" required placeholder="John Doe"
+                                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-gray-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_phone">Phone Number</label>
+                                <input type="tel" id="enquiryPhone" required inputmode="numeric" placeholder="9876543210"
+                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-gray-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">City</label>
+                                <input type="text" id="enquiryCity" required placeholder="Satara"
+                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-gray-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="label_address">Site Address</label>
+                            <textarea id="enquiryAddress" rows="2" required placeholder="Street address details..."
+                                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-gray-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 outline-none resize-y min-h-[64px]"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="enquiry_message_label">Message (optional)</label>
+                            <textarea id="enquiryMessage" rows="3" placeholder="Preferred visit time, roof parameters..."
+                                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-gray-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 outline-none resize-y min-h-[72px]"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_submit_enquiry">Submit Message</button>
+                        <div id="enquiryStatus" class="status-msg text-center mt-3 font-semibold text-sm"></div>
+                    </form>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="card p-4 animate-fade-in flex flex-col h-full justify-between">
+                    <h3 class="text-xl font-bold mb-4 text-gray-900 border-b pb-2">Our Satara Headquarters</h3>
+                    <div class="rounded-xl overflow-hidden border border-slate-200 flex-grow" style="min-height: 320px;">
+                        <iframe
+                            style="border: 0; width: 100%; height: 320px; display: block;"
+                            data-i18n-title="footer_map_title"
+                            title="GreenEnergy location on the map"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://maps.google.com/maps?q=Satara%2C+Maharashtra+415001&amp;hl=en&amp;z=12&amp;output=embed"></iframe>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <div class="site-footer-brand">
+                    <div class="footer-logo-block">
+                        <div class="footer-sun-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="24" cy="24" r="10" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+                                <path d="M24 4v4M24 40v4M4 24h4M40 24h4M9.86 9.86l2.83 2.83M35.31 35.31l2.83 2.83M9.86 38.14l2.83-2.83M35.31 12.69l2.83-2.83" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="footer-logo-title">Green<span>Energy</span></p>
+                            <p class="footer-logo-tag" data-i18n="footer_tagline">Clean energy for every home.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="site-footer-contact">
+                    <p class="footer-contact-row">
+                        <span data-i18n="footer_address">GreenEnergy Solutions, Satara, Maharashtra 415001</span>
+                    </p>
+                </div>
+            </div>
+            <p class="site-footer-copy">
+                <span data-i18n="footer_copy_left">© 2026 GreenEnergy Solutions.</span>
+                <a href="admin.html" class="footer-copy-admin" data-i18n="footer_copy_admin">Admin dashboard</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating AI Chat Assistant Widget -->
+    <div class="ai-chatbot-widget">
+        <button class="chat-widget-btn" onclick="toggleChatWindow()" aria-label="Open AI Assistant">🤖</button>
+        <div class="chat-window" id="aiChatWindow" style="font-family:'Outfit', sans-serif;">
+            <div class="chat-header">
+                <span>AI Solar Assistant</span>
+                <button class="close-widget" onclick="toggleChatWindow()">&times;</button>
+            </div>
+            <div class="chat-body" id="aiChatBody">
+                <div class="chat-bubble bot">
+                    Hello! I am your AI Solar Assistant. I can answer questions about Maharashtra subsidies, estimate your solar savings, recommend system packages, or guide you through the Quote process. What can I help you with today?
+                </div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Type your solar query..." onkeydown="if(event.key === 'Enter') sendUserMessage()">
+                <button class="btn btn-primary" onclick="sendUserMessage()" style="padding: 8px 16px; border-radius: 8px; border: none; font-size: 0.9rem;">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <div class="login-tabs">
+                <button id="tabBuyer" class="tab-btn active" onclick="switchLoginTab('buyer')">Buyer Login</button>
+                <button id="tabAdmin" class="tab-btn" onclick="switchLoginTab('admin')">Admin Login</button>
+            </div>
+            <div id="buyerLoginForm">
+                <p>Login securely with OTP to submit applications.</p>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="loginPhone" required placeholder="Enter Phone">
+                    </div>
+                    <div class="form-group" id="otpGroup" style="display:none;">
+                        <label>OTP</label>
+                        <input type="text" id="loginOtp" placeholder="Enter OTP (e.g. 1234)">
+                    </div>
+                    <button type="button" id="sendOtpBtn" class="btn btn-primary btn-block" onclick="sendOtp()">Send OTP</button>
+                    <button type="submit" id="verifyOtpBtn" class="btn btn-success btn-block" style="display:none;">Verify & Login</button>
+                </form>
+            </div>
+            <div id="adminLoginForm" style="display:none;">
+                <p>Enter your admin credentials to access the dashboard.</p>
+                <form id="mainAdminLoginForm" onsubmit="handleMainAdminLogin(event)">
+                    <div class="form-group">
+                        <label>Username (Phone)</label>
+                        <input type="text" id="mainAdminUser" required placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="mainAdminPass" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login as Admin</button>
+                </form>
+            </div>
+            <div id="loginStatus" class="status-msg"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Solar Services - Green Energy Solutions</title>
+    <meta name="description" content="View our professional solar installation, technical maintenance, energy audits, and legal documentation consultancy services.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        brand: { DEFAULT: '#16a34a', dark: '#15803d', light: '#ecfdf5' }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- Announcement strip -->
+    <div class="announcement-bar">
+        <div class="announcement-text">
+            <span>India's Largest Solar Manufacturer</span>
+            <span class="separator">||</span>
+            <span>25-Year Performance Warranty*</span>
+            <span class="separator">||</span>
+            <span>GST Invoice</span>
+            <span class="separator">||</span>
+            <span>Helpline 1800-2121-321</span>
+        </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <div class="site-header">
+        <header class="navbar">
+            <div class="logo">
+                <h2><a href="index.html" style="text-decoration:none; color:inherit;">Green<span>Energy</span></a></h2>
+            </div>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" data-i18n="nav_about_page">About Us</a></li>
+                    <li><a href="solutions.html" data-i18n="nav_solutions">Solutions</a></li>
+                    <li><a href="calculator.html" data-i18n="nav_calc">Calculator</a></li>
+                    <li><a href="projects.html" data-i18n="nav_projects">Projects</a></li>
+                    <li><a href="services.html" class="active" data-i18n="nav_services">Services</a></li>
+                    <li><a href="shop.html" data-i18n="nav_shop">Shop</a></li>
+                    <li><a href="blog.html" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="faq.html" data-i18n="nav_faq">FAQ</a></li>
+                    <li><a href="portal.html" data-i18n="nav_portal">Portal</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact_page">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button type="button" class="btn btn-outline" onclick="toggleDarkMode()" aria-label="Toggle Theme" style="padding: 6px 12px; font-size: 1rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; height: 38px; width: 38px; border-color: #cbd5e1; cursor: pointer;">🌓</button>
+                <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cartBadge" class="cart-badge">0</span>
+                </a>
+                <button id="loginBtn" class="btn btn-outline" onclick="openLoginModal()" data-i18n="btn_login">Login</button>
+                <a href="quote.html" class="btn btn-primary" style="text-decoration:none; display:inline-block; text-align:center;">Get Quote</a>
+            </div>
+        </header>
+
+        <div class="top-strip secondary-nav" role="navigation" aria-label="Secondary">
+            <div class="top-strip-inner">
+                <nav class="top-strip-nav">
+                    <a href="index.html" data-i18n="top_home">HOME</a>
+                    <a href="about.html" data-i18n="nav_about_page">WHO WE ARE</a>
+                    <a href="solutions.html" data-i18n="nav_solutions">SOLUTIONS</a>
+                    <a href="calculator.html" data-i18n="nav_calc">CALCULATOR</a>
+                    <a href="projects.html" data-i18n="nav_projects">PROJECTS</a>
+                    <a href="services.html" class="active" data-i18n="nav_services">SERVICES</a>
+                    <a href="shop.html" data-i18n="nav_shop">SHOP</a>
+                </nav>
+                <div class="lang-switch" aria-label="Language">
+                    <button id="langEnBtn" type="button" class="lang-btn active" onclick="setLang('en')">EN</button>
+                    <button id="langMrBtn" type="button" class="lang-btn" onclick="setLang('mr')">मराठी</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Content -->
+    <section class="py-16 bg-slate-50/50 font-sans">
+        <div class="max-w-6xl mx-auto px-4">
+            
+            <div class="text-center mb-16 animate-fade-in">
+                <h1 class="text-4xl font-extrabold text-gray-900" data-i18n="nav_services">Services</h1>
+                <p class="text-slate-500 mt-3">From sizing consultation to legal approvals and maintenance audits, we cover everything.</p>
+            </div>
+
+            <!-- Service Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 animate-fade-in">
+                
+                <div class="card p-8 border border-emerald-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl">☀️</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Solar Panel Installation</h3>
+                        <p class="text-sm text-slate-500 mt-2">Professional roof structural mounting and net-meter grid tie installations tailored for homes, schools, and offices.</p>
+                    </div>
+                    <div class="mt-6 border-t pt-4">
+                        <a href="quote.html" class="btn btn-outline inline-block text-xs font-bold uppercase tracking-wider" style="text-decoration:none;">Enquire Sizing</a>
+                    </div>
+                </div>
+
+                <div class="card p-8 border border-emerald-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl">🔧</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Maintenance & Cleaning</h3>
+                        <p class="text-sm text-slate-500 mt-2">Regular panel wash, electrical performance testing, inverter checks, and prompt hardware diagnostics.</p>
+                    </div>
+                    <div class="mt-6 border-t pt-4">
+                        <a href="support.html" class="btn btn-outline inline-block text-xs font-bold uppercase tracking-wider" style="text-decoration:none;">Schedule Wash / Repair</a>
+                    </div>
+                </div>
+
+                <div class="card p-8 border border-emerald-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl">📜</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Documentation & Subsidies</h3>
+                        <p class="text-sm text-slate-500 mt-2">Assisting with MSEDCL approvals, Central Government PM Surya Ghar credits, and net metering clearance reports.</p>
+                    </div>
+                    <div class="mt-6 border-t pt-4">
+                        <a href="contact.html" class="btn btn-outline inline-block text-xs font-bold uppercase tracking-wider" style="text-decoration:none;">Contact Legal Desk</a>
+                    </div>
+                </div>
+
+                <div class="card p-8 border border-emerald-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl">📊</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Professional Energy Audits</h3>
+                        <p class="text-sm text-slate-500 mt-2">Expert site audits evaluating shading, daily load profiles, and capacity recommendations to maximise ROI metrics.</p>
+                    </div>
+                    <div class="mt-6 border-t pt-4">
+                        <a href="calculator.html" class="btn btn-outline inline-block text-xs font-bold uppercase tracking-wider" style="text-decoration:none;">Run Savings Audit</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Process Timeline -->
+            <div class="animate-fade-in">
+                <h2 class="text-2xl font-bold text-gray-900 text-center mb-4">Our Deployment Process Timeline</h2>
+                <p class="text-slate-500 text-center mb-8">We deliver your commissioned solar systems smoothly across 5 defined stages.</p>
+                <div class="timeline-flow">
+                    <div class="timeline-step">
+                        <div class="timeline-step-year">Stage 1</div>
+                        <h4>Initial Sizing Consultation</h4>
+                        <p>Evaluate daily billing data, roof layout structures, and select the optimal panel capacities and inverter models.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-step-year">Stage 2</div>
+                        <h4>Site Survey & Design</h4>
+                        <p>Complete physical site measurements, check shadowing angles, and construct visual design layouts.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-step-year">Stage 3</div>
+                        <h4>MSEDCL Scheme Approval</h4>
+                        <p>Submit required Aadhaar card and electricity bill applications to secure Maharashtra government subsidies.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-step-year">Stage 4</div>
+                        <h4>Professional Installation</h4>
+                        <p>Mount high-strength structures, connect panels, synchronize inverter, and complete wiring checkouts.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-step-year">Stage 5</div>
+                        <h4>Commissioning & Monitoring</h4>
+                        <p>Install net meters, turn on power tracking, and synchronize hardware metrics to your Customer Portal.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <div class="site-footer-brand">
+                    <div class="footer-logo-block">
+                        <div class="footer-sun-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="24" cy="24" r="10" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+                                <path d="M24 4v4M24 40v4M4 24h4M40 24h4M9.86 9.86l2.83 2.83M35.31 35.31l2.83 2.83M9.86 38.14l2.83-2.83M35.31 12.69l2.83-2.83" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="footer-logo-title">Green<span>Energy</span></p>
+                            <p class="footer-logo-tag" data-i18n="footer_tagline">Clean energy for every home.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="site-footer-contact">
+                    <p class="footer-contact-row">
+                        <span data-i18n="footer_address">GreenEnergy Solutions, Satara, Maharashtra 415001</span>
+                    </p>
+                </div>
+            </div>
+            <p class="site-footer-copy">
+                <span data-i18n="footer_copy_left">© 2026 GreenEnergy Solutions.</span>
+                <a href="admin.html" class="footer-copy-admin" data-i18n="footer_copy_admin">Admin dashboard</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating AI Chat Assistant Widget -->
+    <div class="ai-chatbot-widget">
+        <button class="chat-widget-btn" onclick="toggleChatWindow()" aria-label="Open AI Assistant">🤖</button>
+        <div class="chat-window" id="aiChatWindow" style="font-family:'Outfit', sans-serif;">
+            <div class="chat-header">
+                <span>AI Solar Assistant</span>
+                <button class="close-widget" onclick="toggleChatWindow()">&times;</button>
+            </div>
+            <div class="chat-body" id="aiChatBody">
+                <div class="chat-bubble bot">
+                    Hello! I am your AI Solar Assistant. I can answer questions about Maharashtra subsidies, estimate your solar savings, recommend system packages, or guide you through the Quote process. What can I help you with today?
+                </div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Type your solar query..." onkeydown="if(event.key === 'Enter') sendUserMessage()">
+                <button class="btn btn-primary" onclick="sendUserMessage()" style="padding: 8px 16px; border-radius: 8px; border: none; font-size: 0.9rem;">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <div class="login-tabs">
+                <button id="tabBuyer" class="tab-btn active" onclick="switchLoginTab('buyer')">Buyer Login</button>
+                <button id="tabAdmin" class="tab-btn" onclick="switchLoginTab('admin')">Admin Login</button>
+            </div>
+            <div id="buyerLoginForm">
+                <p>Login securely with OTP to submit applications.</p>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="loginPhone" required placeholder="Enter Phone">
+                    </div>
+                    <div class="form-group" id="otpGroup" style="display:none;">
+                        <label>OTP</label>
+                        <input type="text" id="loginOtp" placeholder="Enter OTP (e.g. 1234)">
+                    </div>
+                    <button type="button" id="sendOtpBtn" class="btn btn-primary btn-block" onclick="sendOtp()">Send OTP</button>
+                    <button type="submit" id="verifyOtpBtn" class="btn btn-success btn-block" style="display:none;">Verify & Login</button>
+                </form>
+            </div>
+            <div id="adminLoginForm" style="display:none;">
+                <p>Enter your admin credentials to access the dashboard.</p>
+                <form id="mainAdminLoginForm" onsubmit="handleMainAdminLogin(event)">
+                    <div class="form-group">
+                        <label>Username (Phone)</label>
+                        <input type="text" id="mainAdminUser" required placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="mainAdminPass" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login as Admin</button>
+                </form>
+            </div>
+            <div id="loginStatus" class="status-msg"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEnergy ERP & CRM Management Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        brand: { DEFAULT: '#16a34a', dark: '#15803d', light: '#ecfdf5' }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Admin Login Wrapper -->
+    <div id="adminLogin" class="min-h-screen flex items-center justify-center bg-slate-900 px-4">
+        <div class="bg-white rounded-2xl p-8 shadow-2xl max-w-md w-full border border-slate-100">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-800">Green<span class="text-emerald-600">Energy</span> Suite</h2>
+                <p class="text-slate-500 mt-2 text-sm">ERP & CRM Portal login</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Username (Phone)</label>
+                    <input type="text" id="adminUser" required placeholder="admin" autocomplete="username"
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-slate-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Password</label>
+                    <input type="password" id="adminPass" required placeholder="••••••••" autocomplete="current-password"
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-slate-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all">
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 text-white font-semibold py-3 rounded-xl hover:bg-emerald-700 shadow-lg shadow-emerald-600/20 hover:shadow-emerald-700/30 transition-all">
+                    Login to System
+                </button>
+                <div id="loginStatus" class="status-msg text-center mt-4 text-sm font-medium"></div>
+            </form>
+            <div class="text-center mt-6 text-sm">
+                <a href="index.html" class="text-slate-500 hover:text-emerald-600 transition-colors font-medium">← Back to Homepage</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ERP & CRM Dashboard Layout -->
+    <div id="dashboard" class="dashboard-wrapper hidden">
+        
+        <!-- Left Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <h2 class="font-bold">Green<span>Energy</span></h2>
+                <p class="text-xs text-emerald-400 font-semibold tracking-wider uppercase mt-1">ERP Suite v1.2</p>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active" data-panel="dashboard-panel">
+                        <a href="#" onclick="switchTab('dashboard-panel')">
+                            <span class="menu-icon">📊</span>
+                            <span>Overview Dashboard</span>
+                        </a>
+                    </li>
+                    <li data-panel="leads-panel">
+                        <a href="#" onclick="switchTab('leads-panel')">
+                            <span class="menu-icon">👥</span>
+                            <span>Leads & Pipeline</span>
+                        </a>
+                    </li>
+                    <li data-panel="surveys-panel">
+                        <a href="#" onclick="switchTab('surveys-panel')">
+                            <span class="menu-icon">📐</span>
+                            <span>Site Surveys</span>
+                        </a>
+                    </li>
+                    <li data-panel="projects-panel">
+                        <a href="#" onclick="switchTab('projects-panel')">
+                            <span class="menu-icon">🛠️</span>
+                            <span>Project Timeline</span>
+                        </a>
+                    </li>
+                    <li data-panel="design-panel">
+                        <a href="#" onclick="switchTab('design-panel')">
+                            <span class="menu-icon">💻</span>
+                            <span>Solar Design Studio</span>
+                        </a>
+                    </li>
+                    <li data-panel="inventory-panel">
+                        <a href="#" onclick="switchTab('inventory-panel')">
+                            <span class="menu-icon">📦</span>
+                            <span>Equipment Inventory</span>
+                        </a>
+                    </li>
+                    <li data-panel="monitoring-panel">
+                        <a href="#" onclick="switchTab('monitoring-panel')">
+                            <span class="menu-icon">⚡</span>
+                            <span>Real-Time Monitor</span>
+                        </a>
+                    </li>
+                    <li data-panel="tickets-panel">
+                        <a href="#" onclick="switchTab('tickets-panel')">
+                            <span class="menu-icon">🎫</span>
+                            <span>Service Tickets</span>
+                        </a>
+                    </li>
+                    <li data-panel="billing-panel">
+                        <a href="#" onclick="switchTab('billing-panel')">
+                            <span class="menu-icon">🧾</span>
+                            <span>Invoices & Payments</span>
+                        </a>
+                    </li>
+                    <li data-panel="documents-panel">
+                        <a href="#" onclick="switchTab('documents-panel')">
+                            <span class="menu-icon">📁</span>
+                            <span>Document Hub</span>
+                        </a>
+                    </li>
+                    <li data-panel="gis-panel">
+                        <a href="#" onclick="switchTab('gis-panel')">
+                            <span class="menu-icon">🗺️</span>
+                            <span>GIS Map Tracker</span>
+                        </a>
+                    </li>
+                    <li data-panel="audit-panel">
+                        <a href="#" onclick="switchTab('audit-panel')">
+                            <span class="menu-icon">📝</span>
+                            <span>Audit Activity Logs</span>
+                        </a>
+                    </li>
+                    <li data-panel="reports-panel">
+                        <a href="#" onclick="switchTab('reports-panel')">
+                            <span class="menu-icon">📈</span>
+                            <span>Reports & Analytics</span>
+                        </a>
+                    </li>
+                    <li data-panel="customers-panel">
+                        <a href="#" onclick="switchTab('customers-panel')">
+                            <span class="menu-icon">👥</span>
+                            <span>Customer Management</span>
+                        </a>
+                    </li>
+                    <li data-panel="settings-panel">
+                        <a href="#" onclick="switchTab('settings-panel')">
+                            <span class="menu-icon">⚙️</span>
+                            <span>Portal Settings</span>
+                        </a>
+                    </li>
+                    <li data-panel="ai-panel">
+                        <a href="#" onclick="switchTab('ai-panel')">
+                            <span class="menu-icon">🤖</span>
+                            <span>AI Assistant Chat</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Right Main Panel Container -->
+        <main class="dashboard-main-content">
+            
+            <!-- Topbar Panel -->
+            <div class="dashboard-topbar">
+                <div class="topbar-left">
+                    <h2 id="currentTabTitle">Overview Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <!-- Role Switcher (RBAC simulation) -->
+                    <div class="role-switcher-wrap">
+                        <label>Simulate Role:</label>
+                        <select id="userRoleSelect" onchange="handleRoleSimulation()" class="role-select">
+                            <option value="admin">Super Admin / Admin</option>
+                            <option value="sales">Sales Manager</option>
+                            <option value="engineer">Engineer</option>
+                            <option value="technician">Technician</option>
+                            <option value="customer">Customer Portal</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-outline" style="color:var(--black); border-color:#cbd5e1; font-weight:600; padding: 6px 16px;" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Tab Content Views -->
+            <div class="panel-container">
+
+                <!-- 1. OVERVIEW DASHBOARD PANEL -->
+                <div id="dashboard-panel" class="tab-content active">
+                    <!-- Stat Cards -->
+                    <div class="stats-grid-erp">
+                        <div class="stat-card-erp">
+                            <div class="stat-info-erp">
+                                <h4>Total Customers</h4>
+                                <p id="totalCustCount">532</p>
+                            </div>
+                            <div class="stat-icon-erp stat-green">👥</div>
+                        </div>
+                        <div class="stat-card-erp">
+                            <div class="stat-info-erp">
+                                <h4>Active Projects</h4>
+                                <p id="activeProjCount">24</p>
+                            </div>
+                            <div class="stat-icon-erp stat-blue">🛠️</div>
+                        </div>
+                        <div class="stat-card-erp">
+                            <div class="stat-info-erp">
+                                <h4>Energy Generated</h4>
+                                <p id="totalEnergyGen">142 MWh</p>
+                            </div>
+                            <div class="stat-icon-erp stat-orange">⚡</div>
+                        </div>
+                        <div class="stat-card-erp">
+                            <div class="stat-info-erp">
+                                <h4>Revenue Overview</h4>
+                                <p id="totalRevenue">₹18.4L</p>
+                            </div>
+                            <div class="stat-icon-erp stat-purple">💰</div>
+                        </div>
+                    </div>
+
+                    <!-- Split Grid for Tables -->
+                    <div class="dashboard-split-grid">
+                        <div class="card">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold">Recent Enquiries</h3>
+                                <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-semibold">New submissions</span>
+                            </div>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Service</th>
+                                            <th>Address</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="enquiriesTableBody">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-xl font-bold mb-6">Government Schemes</h3>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Scheme</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="applicationsTableBody">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. LEADS & PIPELINE PANEL (Kanban Board) -->
+                <div id="leads-panel" class="tab-content hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <p class="text-slate-500 text-sm">Manage enquiries and convert them into sales proposals</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openLeadModal()">+ Add New Lead</button>
+                    </div>
+
+                    <div class="kanban-board">
+                        <div class="kanban-column" id="col-new">
+                            <div class="kanban-column-header">
+                                <span>NEW LEADS</span>
+                                <span class="count" id="count-new">0</span>
+                            </div>
+                            <div class="kanban-card-list" id="list-new"></div>
+                        </div>
+                        <div class="kanban-column" id="col-contacted">
+                            <div class="kanban-column-header">
+                                <span>CONTACTED</span>
+                                <span class="count" id="count-contacted">0</span>
+                            </div>
+                            <div class="kanban-card-list" id="list-contacted"></div>
+                        </div>
+                        <div class="kanban-column" id="col-survey">
+                            <div class="kanban-column-header">
+                                <span>SITE SURVEY</span>
+                                <span class="count" id="count-survey">0</span>
+                            </div>
+                            <div class="kanban-card-list" id="list-survey"></div>
+                        </div>
+                        <div class="kanban-column" id="col-proposal">
+                            <div class="kanban-column-header">
+                                <span>PROPOSAL SENT</span>
+                                <span class="count" id="count-proposal">0</span>
+                            </div>
+                            <div class="kanban-card-list" id="list-proposal"></div>
+                        </div>
+                        <div class="kanban-column" id="col-won">
+                            <div class="kanban-column-header">
+                                <span>WON / CLOSED</span>
+                                <span class="count" id="count-won">0</span>
+                            </div>
+                            <div class="kanban-card-list" id="list-won"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SITE SURVEYS PANEL -->
+                <div id="surveys-panel" class="tab-content hidden">
+                    <div class="grid grid-cols-3 gap-8 mb-8">
+                        <div class="card col-span-1">
+                            <h3 class="text-lg font-bold mb-5">Schedule Site Survey</h3>
+                            <form id="surveyForm" onsubmit="handleSurveySchedule(event)">
+                                <div class="form-group">
+                                    <label>Client Name</label>
+                                    <input type="text" id="surveyClient" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="surveyPhone" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Assign Engineer</label>
+                                    <input type="text" id="surveyEngineer" required placeholder="e.g. Rahul G." class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Survey Date</label>
+                                    <input type="date" id="surveyDate" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block mt-5">Schedule Survey</button>
+                            </form>
+                        </div>
+                        <div class="card col-span-2">
+                            <h3 class="text-lg font-bold mb-5">Scheduled Survey Records</h3>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Client</th>
+                                            <th>Assigned Engineer</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="surveyTableBody">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. PROJECTS TIMELINE PANEL -->
+                <div id="projects-panel" class="tab-content hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="text-xl font-bold">Active Solar Project Timelines</h3>
+                        <button class="btn btn-primary" onclick="openProjectModal()">+ Add New Project</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Project Name</th>
+                                        <th>Capacity (kW)</th>
+                                        <th>Assigned Engineer</th>
+                                        <th>Installation Team</th>
+                                        <th>Timeline Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="projectTableBody">
+                                    <!-- Injected dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. SOLAR DESIGN STUDIO PANEL -->
+                <div id="design-panel" class="tab-content hidden">
+                    <div class="design-studio-grid">
+                        
+                        <!-- Inputs and AI Predictions -->
+                        <div class="card">
+                            <h3 class="text-lg font-bold mb-6">AI Capacity Estimation</h3>
+                            <form id="aiDesignForm" onsubmit="calculateDesign(event)">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="form-group">
+                                        <label>Avg Monthly Bill (₹)</label>
+                                        <input type="number" id="designBill" value="4500" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Available Roof Area (sq. ft.)</label>
+                                        <input type="number" id="designArea" value="600" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-4">
+                                    <div class="form-group">
+                                        <label>State Region</label>
+                                        <select id="designRegion" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                            <option value="maharashtra">Maharashtra</option>
+                                            <option value="gujarat">Gujarat</option>
+                                            <option value="goa">Goa</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Panel Efficiency (%)</label>
+                                        <input type="number" id="designEfficiency" value="22" step="0.5" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block mt-6">Generate Design Layout</button>
+                            </form>
+
+                            <div class="mt-8 border-t border-slate-100 pt-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-4 uppercase tracking-wider">Estimated Proposal Metrics</h4>
+                                <div class="grid grid-cols-3 gap-4 text-center">
+                                    <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-100">
+                                        <p class="text-xs text-emerald-700 font-semibold">System Size</p>
+                                        <p class="text-lg font-bold text-slate-900 mt-1" id="predictSize">3 kW</p>
+                                    </div>
+                                    <div class="bg-sky-50 rounded-xl p-3 border border-sky-100">
+                                        <p class="text-xs text-sky-700 font-semibold">Total Panels</p>
+                                        <p class="text-lg font-bold text-slate-900 mt-1" id="predictPanels">7</p>
+                                    </div>
+                                    <div class="bg-indigo-50 rounded-xl p-3 border border-indigo-100">
+                                        <p class="text-xs text-indigo-700 font-semibold">Est. Cost</p>
+                                        <p class="text-lg font-bold text-slate-900 mt-1" id="predictCost">₹1.5L</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 text-center mt-4">
+                                    <div class="bg-amber-50 rounded-xl p-3 border border-amber-100">
+                                        <p class="text-xs text-amber-700 font-semibold">Annual Energy</p>
+                                        <p class="text-lg font-bold text-slate-900 mt-1" id="predictYield">4,380 kWh</p>
+                                    </div>
+                                    <div class="bg-rose-50 rounded-xl p-3 border border-rose-100">
+                                        <p class="text-xs text-rose-700 font-semibold">ROI Period</p>
+                                        <p class="text-lg font-bold text-slate-900 mt-1" id="predictRoi">3.4 Years</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Virtual Roof Layout -->
+                        <div class="card flex flex-col">
+                            <h3 class="text-lg font-bold mb-4">Visual Panel Layout Planner</h3>
+                            <p class="text-xs text-slate-500 mb-4">Estimated orientation on virtual roof grid matching sizing recommendations.</p>
+                            <div class="roof-canvas-wrap flex-grow">
+                                <div class="roof-grid-lines"></div>
+                                <div class="virtual-roof-layout" id="virtualRoofGrid" style="grid-template-columns: repeat(4, 1fr);">
+                                    <!-- Dynamic panels created via JS -->
+                                    <div class="virtual-panel"></div>
+                                    <div class="virtual-panel"></div>
+                                    <div class="virtual-panel"></div>
+                                    <div class="virtual-panel"></div>
+                                    <div class="virtual-panel"></div>
+                                    <div class="virtual-panel"></div>
+                                    <div class="virtual-panel"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 6. EQUIPMENT INVENTORY PANEL -->
+                <div id="inventory-panel" class="tab-content hidden">
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="card col-span-1">
+                            <h3 class="text-lg font-bold mb-5">Add Equipment Record</h3>
+                            <form id="inventoryForm" onsubmit="handleInventorySubmit(event)">
+                                <input type="hidden" id="inventoryId">
+                                <div class="form-group">
+                                    <label>Item Name</label>
+                                    <input type="text" id="inventoryName" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Category</label>
+                                    <select id="inventoryCategory" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                        <option value="Solar Panels">Solar Panels</option>
+                                        <option value="Inverters">Inverters</option>
+                                        <option value="Batteries">Batteries</option>
+                                        <option value="Mounting Structures">Mounting Structures</option>
+                                        <option value="Cables">Cables</option>
+                                        <option value="Accessories">Accessories</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-3">
+                                    <div class="form-group">
+                                        <label>Stock Qty</label>
+                                        <input type="number" id="inventoryStock" value="10" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Unit Price (₹)</label>
+                                        <input type="number" id="inventoryPrice" value="5000" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-3">
+                                    <div class="form-group col-span-2">
+                                        <label>Supplier Details</label>
+                                        <input type="text" id="inventorySupplier" placeholder="Supplier Company name" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Low Stock Alert Threshold</label>
+                                    <input type="number" id="inventoryThreshold" value="5" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="flex gap-2 mt-5">
+                                    <button type="submit" class="btn btn-primary flex-grow">Save Item</button>
+                                    <button type="button" class="btn btn-outline" onclick="resetInventoryForm()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card col-span-2">
+                            <h3 class="text-lg font-bold mb-5">Warehouse Stock Levels</h3>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Item Name</th>
+                                            <th>Category</th>
+                                            <th>Stock</th>
+                                            <th>Unit Price</th>
+                                            <th>Supplier</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventoryTableBody">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. REAL-TIME MONITOR PANEL -->
+                <div id="monitoring-panel" class="tab-content hidden">
+                    <div class="grid grid-cols-3 gap-8">
+                        
+                        <!-- System Health Card -->
+                        <div class="card col-span-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold mb-4">System Performance Status</h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center p-3 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-100">
+                                        <span class="font-bold text-sm">System Health</span>
+                                        <span class="bg-emerald-500 text-white font-bold px-2 py-1 rounded text-xs">98% (Normal)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-sky-50 text-sky-700 rounded-xl border border-sky-100">
+                                        <span class="font-bold text-sm">Active Grid Tie</span>
+                                        <span class="font-bold text-sm" id="activeGridTieText">Synchronized</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-amber-50 text-amber-700 rounded-xl border border-amber-100">
+                                        <span class="font-bold text-sm">Weather Condition</span>
+                                        <span class="font-bold text-sm">Sunny (32°C)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-slate-50 text-slate-700 rounded-xl border border-slate-100">
+                                        <span class="font-bold text-sm">Current Power</span>
+                                        <span class="font-bold text-slate-900 text-sm" id="currentPowerVal">4.2 kW</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-8">
+                                <div class="bg-rose-50 border border-rose-100 text-rose-700 rounded-xl p-4 text-xs font-medium">
+                                    <strong>🔔 Predictive Fault Detection:</strong> No technical anomalies detected. Next panel wash recommended in 6 days to optimize generation yield.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Power Chart -->
+                        <div class="card col-span-2">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-bold">Daily Symmetrical Generation</h3>
+                                <div class="flex gap-2">
+                                    <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-semibold" onclick="generateSimulatedPower()">Simulate Hourly Update</button>
+                                </div>
+                            </div>
+                            <div class="monitoring-chart-container" id="powerChartWrap">
+                                <!-- Chart bars generated via JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 8. SERVICE TICKETS PANEL -->
+                <div id="tickets-panel" class="tab-content hidden">
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="card col-span-1">
+                            <h3 class="text-lg font-bold mb-5">Create Service Ticket</h3>
+                            <form id="ticketForm" onsubmit="handleTicketSubmit(event)">
+                                <input type="hidden" id="ticketId">
+                                <div class="form-group">
+                                    <label>Customer Name</label>
+                                    <input type="text" id="ticketName" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="ticketPhone" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Ticket Title</label>
+                                    <input type="text" id="ticketTitle" placeholder="e.g. Inverter not starting" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Description</label>
+                                    <textarea id="ticketDesc" rows="3" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none"></textarea>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-3">
+                                    <div class="form-group">
+                                        <label>Priority</label>
+                                        <select id="ticketPriority" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                            <option value="Low">Low</option>
+                                            <option value="Medium">Medium</option>
+                                            <option value="High">High</option>
+                                            <option value="Critical">Critical</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Assign To</label>
+                                        <input type="text" id="ticketAssigned" placeholder="Technician name" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 mt-5">
+                                    <button type="submit" class="btn btn-primary flex-grow">Create Ticket</button>
+                                    <button type="button" class="btn btn-outline" onclick="resetTicketForm()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card col-span-2">
+                            <h3 class="text-lg font-bold mb-5">Active Service Tickets</h3>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Client</th>
+                                            <th>Ticket Title</th>
+                                            <th>Priority</th>
+                                            <th>Assigned Technician</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ticketTableBody">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. BILLING & INVOICES PANEL -->
+                <div id="billing-panel" class="tab-content hidden">
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="card col-span-1">
+                            <h3 class="text-lg font-bold mb-5">Generate Invoice</h3>
+                            <form id="invoiceForm" onsubmit="handleInvoiceSubmit(event)">
+                                <div class="form-group">
+                                    <label>Customer Name</label>
+                                    <input type="text" id="invoiceName" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Taxable Amount (₹)</label>
+                                    <input type="number" id="invoiceAmount" value="50000" oninput="calculateInvoiceTotal()" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-3">
+                                    <div class="form-group">
+                                        <label>Tax GST (%)</label>
+                                        <input type="number" id="invoiceTaxPercent" value="18" oninput="calculateInvoiceTotal()" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Total Invoice (₹)</label>
+                                        <input type="number" id="invoiceTotal" readonly class="w-full bg-slate-100 border border-slate-200 rounded-lg p-2 text-sm outline-none font-bold">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-3">
+                                    <div class="form-group">
+                                        <label>Status</label>
+                                        <select id="invoiceStatus" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                            <option value="Unpaid">Unpaid</option>
+                                            <option value="Paid">Paid</option>
+                                            <option value="Overdue">Overdue</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Due Date</label>
+                                        <input type="date" id="invoiceDueDate" required class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block mt-5">Generate & Print Invoice</button>
+                            </form>
+                        </div>
+                        <div class="card col-span-2">
+                            <h3 class="text-lg font-bold mb-5">Generated Invoices Ledger</h3>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Client</th>
+                                            <th>Taxable</th>
+                                            <th>Total Billing</th>
+                                            <th>Status</th>
+                                            <th>Due Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="invoiceTableBody">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. DOCUMENT HUB PANEL -->
+                <div id="documents-panel" class="tab-content hidden">
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-bold">Document Management Center</h3>
+                            <button class="btn btn-primary" onclick="alert('Digital Signatures center is locked for production verification.')">Digital Signature Center</button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-6">
+                            <div class="border border-slate-200 rounded-xl p-4 hover:border-emerald-500 hover:shadow-soft transition-all">
+                                <span class="text-3xl">📝</span>
+                                <h4 class="font-bold text-slate-800 mt-3">Contracts & SLAs</h4>
+                                <p class="text-xs text-slate-400 mt-1">SLA-Satara-2026.pdf</p>
+                                <a href="#" onclick="alert('Downloading mock contract...')" class="text-xs text-emerald-600 font-bold block mt-3 hover:underline">Download Contract</a>
+                            </div>
+                            <div class="border border-slate-200 rounded-xl p-4 hover:border-emerald-500 hover:shadow-soft transition-all">
+                                <span class="text-3xl">📐</span>
+                                <h4 class="font-bold text-slate-800 mt-3">Design Blueprints</h4>
+                                <p class="text-xs text-slate-400 mt-1">Rooftop-Design-v3.dwg</p>
+                                <a href="#" onclick="alert('Downloading CAD blueprint...')" class="text-xs text-emerald-600 font-bold block mt-3 hover:underline">Download Drawing</a>
+                            </div>
+                            <div class="border border-slate-200 rounded-xl p-4 hover:border-emerald-500 hover:shadow-soft transition-all">
+                                <span class="text-3xl">📋</span>
+                                <h4 class="font-bold text-slate-800 mt-3">Survey Reports</h4>
+                                <p class="text-xs text-slate-400 mt-1">Survey-Report-Kadam.pdf</p>
+                                <a href="#" onclick="alert('Downloading survey report...')" class="text-xs text-emerald-600 font-bold block mt-3 hover:underline">Download PDF</a>
+                            </div>
+                            <div class="border border-slate-200 rounded-xl p-4 hover:border-emerald-500 hover:shadow-soft transition-all">
+                                <span class="text-3xl">🛡️</span>
+                                <h4 class="font-bold text-slate-800 mt-3">Warranty Papers</h4>
+                                <p class="text-xs text-slate-400 mt-1">Waaree-25Year-Warranty.pdf</p>
+                                <a href="#" onclick="alert('Downloading warranty document...')" class="text-xs text-emerald-600 font-bold block mt-3 hover:underline">Download Certificate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. GIS MAP INTEGRATION PANEL -->
+                <div id="gis-panel" class="tab-content hidden">
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="text-lg font-bold">GIS Project Mapping</h3>
+                                <p class="text-xs text-slate-500 mt-1">Visualizing active projects, surveys, and maintenance schedules across Maharashtra region.</p>
+                            </div>
+                            <div class="flex gap-4 text-xs font-semibold">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> Maintenance</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Site Survey</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Install Complete</span>
+                            </div>
+                        </div>
+
+                        <div class="gis-map-canvas">
+                            <!-- Satara region overlay mock representation -->
+                            <div style="position: absolute; inset:0; opacity: 0.15; background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80') center/cover;"></div>
+                            
+                            <!-- Location pins -->
+                            <div class="map-pin survey" style="top: 30%; left: 45%;">
+                                <div class="map-pin-tooltip"><strong>Vijay Kadam</strong><br>Survey Scheduled<br>Satara Rural</div>
+                            </div>
+                            <div class="map-pin project" style="top: 60%; left: 70%;">
+                                <div class="map-pin-tooltip"><strong>Sanjay Deshmukh</strong><br>Installation In Progress<br>Karad, Satara</div>
+                            </div>
+                            <div class="map-pin" style="top: 45%; left: 25%;">
+                                <div class="map-pin-tooltip"><strong>Anil Shinde</strong><br>Maintenance Ticket: Inverter Fault<br>Wai, Satara</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. AUDIT logs PANEL -->
+                <div id="audit-panel" class="tab-content hidden">
+                    <div class="card">
+                        <h3 class="text-lg font-bold mb-6">User Activity Audit Logs</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>User Account</th>
+                                        <th>User Role</th>
+                                        <th>Action Description</th>
+                                        <th>IP Address</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2026-06-04 12:28:45</td>
+                                        <td>admin</td>
+                                        <td>Super Admin</td>
+                                        <td>Logged in successfully</td>
+                                        <td>192.168.1.45</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2026-06-04 12:20:12</td>
+                                        <td>admin</td>
+                                        <td>Super Admin</td>
+                                        <td>Updated service record: "Solar Panel Installation"</td>
+                                        <td>192.168.1.45</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2026-06-04 12:15:30</td>
+                                        <td>sales_manager</td>
+                                        <td>Sales Manager</td>
+                                        <td>Created new lead: "Amit Sharma"</td>
+                                        <td>192.168.1.12</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2026-06-04 11:45:10</td>
+                                        <td>engineer_rahul</td>
+                                        <td>Engineer</td>
+                                        <td>Completed Site Survey for Kadam residence</td>
+                                        <td>192.168.1.18</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORTS & ANALYTICS PANEL -->
+                <div id="reports-panel" class="tab-content hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                        <div class="card md:col-span-2">
+                            <h3 class="text-xl font-bold mb-4">Monthly Revenue Summary (₹ Lakhs)</h3>
+                            <div class="flex items-center justify-center py-6">
+                                <svg id="reportsRevenueSvg" width="100%" height="240" viewBox="0 0 500 240" class="w-full">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card md:col-span-1">
+                            <h3 class="text-xl font-bold mb-4">Lead Conversion Efficiency</h3>
+                            <div class="flex flex-col items-center justify-center py-6">
+                                <svg width="160" height="160" viewBox="0 0 100 100" class="mb-4">
+                                    <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="8" fill="transparent"/>
+                                    <circle id="conversionRateCircle" cx="50" cy="50" r="40" stroke="#16a34a" stroke-width="8" fill="transparent"
+                                        stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" class="transition-all duration-1000"/>
+                                    <text x="50" y="55" font-family="'Outfit', sans-serif" font-weight="bold" font-size="16" fill="#1e293b" text-anchor="middle" id="conversionRateText">75%</text>
+                                </svg>
+                                <p class="text-xs text-slate-500 text-center">Percentage of new sales leads successfully converted to Won projects.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 font-sans">
+                        <div class="card">
+                            <h3 class="text-xl font-bold mb-4">System Performance Analytics</h3>
+                            <p class="text-xs text-slate-500 mb-6">Aggregate daily peak generation versus ambient temperature.</p>
+                            <div class="flex items-center justify-center">
+                                <svg id="reportsPerformanceSvg" width="100%" height="200" viewBox="0 0 500 200" class="w-full">
+                                    <!-- Dynamic elements -->
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-xl font-bold mb-4">Inventory Shortage Alerts</h3>
+                            <p class="text-xs text-slate-500 mb-6">Stock levels below the configured low-stock thresholds.</p>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Equipment Name</th>
+                                            <th>Current Qty</th>
+                                            <th>Threshold</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reportsInventoryAlertsBody">
+                                        <!-- Injected dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUSTOMER MANAGEMENT PANEL -->
+                <div id="customers-panel" class="tab-content hidden">
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold">Client Accounts & Schemes</h3>
+                                <p class="text-xs text-slate-500 mt-1">Manage user roles, scheme applications, and connection logs.</p>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer Phone</th>
+                                        <th>Role Permission</th>
+                                        <th>Applied Scheme</th>
+                                        <th>Scheme Status</th>
+                                        <th>Created Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersTableBody">
+                                    <!-- Injected dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. SETTINGS PANEL -->
+                <div id="settings-panel" class="tab-content hidden">
+                    <div class="card max-w-2xl">
+                        <h3 class="text-lg font-bold mb-6">Portal System Configurations</h3>
+                        <form onsubmit="event.preventDefault(); alert('Portal settings saved successfully!')">
+                            <div class="form-group">
+                                <label>Company / Agency Title</label>
+                                <input type="text" value="GreenEnergy Solutions Satara" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 mt-4">
+                                <div class="form-group">
+                                    <label>SMTP Email Username</label>
+                                    <input type="email" value="notifications@greenenergy.in" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                                <div class="form-group">
+                                    <label>SMS Gateway API Token</label>
+                                    <input type="password" value="••••••••••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                                </div>
+                            </div>
+                            <div class="form-group mt-4">
+                                <label>Default WhatsApp Notification Number</label>
+                                <input type="text" value="919699950115" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm outline-none">
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-6">Save Settings Parameters</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 14. AI ASSISTANT PANEL -->
+                <div id="ai-panel" class="tab-content hidden">
+                    <div class="ai-assistant-wrapper">
+                        <div class="ai-chat-header">
+                            <span class="text-2xl">🤖</span>
+                            <div>
+                                <h3 class="font-bold text-sm">GreenEnergy AI Assistant</h3>
+                                <p class="text-xs text-emerald-400">Online | Instantly helps with ROI and Capacity Sizing</p>
+                            </div>
+                        </div>
+                        <div class="ai-chat-body" id="aiChatBody">
+                            <div class="chat-bubble bot">
+                                Hello! I am your AI assistant. You can ask me questions about solar panels sizing, ROI calculations, maintenance faults, or invoice dues.
+                                <br><br>
+                                Try asking: <em>"How many panels do I need?"</em> or <em>"Calculate ROI for a 5kW system"</em>.
+                            </div>
+                        </div>
+                        <div class="ai-chat-footer">
+                            <input type="text" id="aiChatInput" placeholder="Type message..." onkeypress="handleChatKey(event)" class="ai-chat-input">
+                            <button class="btn btn-primary" style="padding: 10px 24px;" onclick="sendAiMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Leads Modal -->
+    <div id="leadModal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeLeadModal()">&times;</span>
+            <h3 class="text-lg font-bold mb-4">Add Sales Lead</h3>
+            <form id="leadModalForm" onsubmit="handleLeadModalSubmit(event)">
+                <div class="form-group">
+                    <label>Client Name</label>
+                    <input type="text" id="leadModalName" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="leadModalPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="leadModalEmail">
+                </div>
+                <div class="form-group">
+                    <label>Assigned Lead Representative</label>
+                    <select id="leadModalAssign">
+                        <option value="Admin">Admin</option>
+                        <option value="Sales Manager">Sales Manager</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="leadModalStatus">
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Site Survey Scheduled">Site Survey Scheduled</option>
+                        <option value="Proposal Sent">Proposal Sent</option>
+                        <option value="Won">Won</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Customer Sizing Notes</label>
+                    <textarea id="leadModalNotes" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Add Lead Record</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeProjectModal()">&times;</span>
+            <h3 class="text-lg font-bold mb-4">Add Solar Project</h3>
+            <form id="projectModalForm" onsubmit="handleProjectModalSubmit(event)">
+                <div class="form-group">
+                    <label>Client Name</label>
+                    <input type="text" id="projectModalName" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="projectModalPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>System Capacity (kW)</label>
+                    <input type="number" id="projectModalCapacity" required>
+                </div>
+                <div class="form-group">
+                    <label>Assigned Lead Engineer</label>
+                    <input type="text" id="projectModalEngineer" placeholder="Engineer name">
+                </div>
+                <div class="form-group">
+                    <label>Assigned Lead Technician</label>
+                    <input type="text" id="projectModalTechnician" placeholder="Technician name">
+                </div>
+                <div class="form-group">
+                    <label>Project Pipeline Status</label>
+                    <select id="projectModalStatus">
+                        <option value="Planning">Planning</option>
+                        <option value="Survey Completed">Survey Completed</option>
+                        <option value="Design Approved">Design Approved</option>
+                        <option value="Installation In Progress">Installation In Progress</option>
+                        <option value="Testing">Testing</option>
+                        <option value="Commissioned">Commissioned</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Project Record</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
